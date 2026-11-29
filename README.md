@@ -1,0 +1,105 @@
+# Workout Journal
+
+## About the Project
+
+Workout Journal is a WPF desktop application designed for friends who want to track their workouts, monitor their progress, and compete with each other.
+
+The application allows users to record workouts, exercises, weights, sets, and repetitions. It also provides a monthly competition system where participants earn points and compete for the title of monthly champion.
+
+## Main Features
+
+- **User Management** – add and manage friends.
+- **Workout Tracking** – create, view, edit, and delete workouts.
+- **Exercise Management** – record exercises, weights, sets, and repetitions.
+- **Progress Tracking** – review previous workouts and personal progress.
+- **Monthly Competitions** – create and participate in monthly competitions.
+- **Leaderboard** – compare results with friends.
+- **Automatic Scoring** – calculate points and determine the monthly winner.
+
+## UI Design
+
+The application will have a simple and user-friendly interface.
+
+The planned pages are:
+
+| Page | Description |
+|---|---|
+| Home | General statistics and activity overview |
+| Workouts | Create, view, edit, and delete workouts |
+| Competitions | Monthly competitions and participants |
+| Ranking | Leaderboard of friends |
+| Profile | User information and personal progress |
+
+The interface will use a simple dark theme with an orange accent color.
+
+## Database Design
+
+The database will consist of eight main models:
+
+| Model | Description |
+|---|---|
+| User | Stores user information |
+| Workout | Stores user workouts |
+| MuscleGroup | Stores muscle groups and difficulty coefficients |
+| Exercise | Stores available exercises |
+| WorkoutExercise | Connects workouts with exercises and stores training details |
+| Competition | Stores monthly competition information |
+| CompetitionParticipant | Stores competition participants |
+| CompetitionResult | Stores participant points and rankings |
+
+## Services
+
+The application will use the following services:
+
+- **UserService** – manages users.
+- **WorkoutService** – manages workouts.
+- **ExerciseService** – manages exercises.
+- **CompetitionService** – manages monthly competitions.
+- **CompetitionResultService** – calculates points and manages rankings.
+
+## Technologies
+
+- C#
+- WPF (Windows Presentation Foundation)
+- .NET
+- Entity Framework Core
+- SQL Server
+- LINQ
+- MVVM Architecture
+- Git and GitHub
+
+## Project Architecture
+
+The solution will be divided into two main projects:
+
+- **WorkoutJournal.Core** – models, interfaces, services, and repositories.
+- **WorkoutJournal.WpfApp** – WPF user interface and ViewModels.
+
+## Competition Rules
+
+- Exercise weight must be greater than zero.
+- Number of sets must be greater than zero.
+- Number of repetitions must be greater than zero.
+- Only registered competition participants can earn points.
+- The monthly winner is determined by the total number of points earned.
+
+## Development Plan
+
+The project will be developed step by step using GitHub Issues, separate branches, and commits.
+
+- [ ] Project planning and documentation
+- [ ] WPF interface development
+- [ ] User management
+- [ ] Workout management
+- [ ] Exercise management
+- [ ] Input validation
+- [ ] Database integration
+- [ ] Monthly competitions
+- [ ] Points calculation system
+- [ ] Leaderboard and winner determination
+- [ ] Personal profiles and progress tracking
+- [ ] Testing and final improvements
+
+## Project Status
+
+**In Development**

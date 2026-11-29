@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Элементы решения/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="WorkoutJournal.Core/WorkoutJournal.Core.csproj" />
+  <Project Path="WorkoutJournal.WpfApp/WorkoutJournal.WpfApp.csproj" />
+</Solution>
