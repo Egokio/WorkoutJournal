@@ -87,8 +87,8 @@ The solution will be divided into two main projects:
 
 The project will be developed step by step using GitHub Issues, separate branches, and commits.
 
-- [ ] Project planning and documentation
-- [ ] WPF interface development
+- [+] Project planning and documentation
+- [+] WPF interface development
 - [ ] User management
 - [ ] Workout management
 - [ ] Exercise management
