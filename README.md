@@ -95,7 +95,7 @@ The solution will be divided into two main projects:
 
 The project will be developed step by step using GitHub Issues, separate branches, and commits.
 
-- [+] Project planning and documentation
+- [x] Project planning and documentation
 - [x] WPF interface development
 - [x] User management
 - [x] Workout management
@@ -106,7 +106,18 @@ The project will be developed step by step using GitHub Issues, separate branche
 - [x] Points calculation system
 - [x] Leaderboard and winner determination
 - [x] Personal profiles and progress tracking
-- [ ] Testing and final improvements
+- [x] Testing and final improvements
+
+## Testing
+
+Run the Windows smoke checks from the repository root:
+
+```powershell
+dotnet build .\WorkoutJournal.slnx
+dotnet run --project .\tests\WorkoutJournal.Smoke
+```
+
+The check creates its own temporary LocalDB database and does not touch the app's normal database. It covers migrations, saved data, validation, monthly scoring, and all five sidebar destinations.
 
 ## Project Status
 

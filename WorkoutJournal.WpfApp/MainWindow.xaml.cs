@@ -22,12 +22,12 @@ public partial class MainWindow : Window
         var competitions = new CompetitionService(database);
         var results = new CompetitionResultService(competitions, workouts, exercises, database);
         pages = new()
-    {
-        ["Home"] = new HomePage(userService, workouts, competitions),
-        ["Workouts"] = new WorkoutsPage(workouts, exercises),
-        ["Competitions"] = new CompetitionsPage(competitions, userService),
-        ["Ranking"] = new RankingPage(competitions, results, userService),
-        ["Profile"] = new ProfilePage(workouts, exercises)
+        {
+            ["Home"] = new HomePage(userService, workouts, competitions),
+            ["Workouts"] = new WorkoutsPage(workouts, exercises),
+            ["Competitions"] = new CompetitionsPage(competitions, userService),
+            ["Ranking"] = new RankingPage(competitions, results, userService),
+            ["Profile"] = new ProfilePage(workouts, exercises)
         };
 
         InitializeComponent();
