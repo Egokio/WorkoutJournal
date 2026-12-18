@@ -27,8 +27,7 @@ public class ExerciseService
 
     public Exercise AddExercise(string name, int groupId)
     {
-        name = name.Trim();
-        if (name.Length == 0) throw new ArgumentException("Enter an exercise name.");
+        name = InputValidation.RequiredText(name, 80, "an exercise name");
         if (!muscleGroups.Any(group => group.MuscleGroupId == groupId))
             throw new ArgumentException("Select a muscle group.");
 
@@ -53,8 +52,7 @@ public class ExerciseService
 
     public void UpdateEntry(WorkoutExercise entry, int exerciseId, decimal weight, int sets, int repetitions)
     {
-        if (weight <= 0 || sets <= 0 || repetitions <= 0)
-            throw new ArgumentException("Weight, sets, and reps must be greater than zero.");
+        InputValidation.ExerciseNumbers(weight, sets, repetitions);
         if (!exercises.Any(exercise => exercise.ExerciseId == exerciseId))
             throw new ArgumentException("Select an exercise.");
 

@@ -63,8 +63,15 @@ public partial class WorkoutsPage : UserControl
             return;
         }
 
-        RefreshWorkouts(service.Add(currentUser.UserId, date, NotesBox.Text));
-        StatusText.Text = "Workout added.";
+        try
+        {
+            RefreshWorkouts(service.Add(currentUser.UserId, date, NotesBox.Text));
+            StatusText.Text = "Workout added.";
+        }
+        catch (ArgumentException error)
+        {
+            StatusText.Text = error.Message;
+        }
     }
 
     private void Save_Click(object sender, RoutedEventArgs e)
@@ -76,9 +83,16 @@ public partial class WorkoutsPage : UserControl
             return;
         }
 
-        service.Update(workout, date, NotesBox.Text);
-        RefreshWorkouts(workout);
-        StatusText.Text = "Workout saved.";
+        try
+        {
+            service.Update(workout, date, NotesBox.Text);
+            RefreshWorkouts(workout);
+            StatusText.Text = "Workout saved.";
+        }
+        catch (ArgumentException error)
+        {
+            StatusText.Text = error.Message;
+        }
     }
 
     private void Delete_Click(object sender, RoutedEventArgs e)

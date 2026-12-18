@@ -92,7 +92,7 @@ The project will be developed step by step using GitHub Issues, separate branche
 - [x] User management
 - [x] Workout management
 - [x] Exercise management
-- [ ] Input validation
+- [x] Input validation
 - [ ] Database integration
 - [ ] Monthly competitions
 - [ ] Points calculation system

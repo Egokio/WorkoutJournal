@@ -10,14 +10,11 @@ public class UserService
 
     public User Add(string name, string lastName)
     {
-        name = name.Trim();
-        if (name.Length == 0)
-        {
-            throw new ArgumentException("Enter a first name.");
-        }
+        name = InputValidation.RequiredText(name, 80, "a first name");
+        lastName = InputValidation.OptionalText(lastName, 80, "Last name");
 
         int nextId = users.Count == 0 ? 1 : users.Max(user => user.UserId) + 1;
-        var user = new User { UserId = nextId, Name = name, LastName = lastName.Trim() };
+        var user = new User { UserId = nextId, Name = name, LastName = lastName };
         users.Add(user);
         return user;
     }
@@ -29,13 +26,10 @@ public class UserService
             throw new ArgumentException("Select an existing user.");
         }
 
-        name = name.Trim();
-        if (name.Length == 0)
-        {
-            throw new ArgumentException("Enter a first name.");
-        }
+        name = InputValidation.RequiredText(name, 80, "a first name");
+        lastName = InputValidation.OptionalText(lastName, 80, "Last name");
 
         user.Name = name;
-        user.LastName = lastName.Trim();
+        user.LastName = lastName;
     }
 }

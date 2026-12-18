@@ -25,8 +25,10 @@ public class WorkoutService
 
     public void Update(Workout workout, DateTime date, string notes)
     {
-        workout.WorkoutDate = date.Date;
-        workout.Notes = notes.Trim();
+        DateTime normalizedDate = InputValidation.WorkoutDate(date);
+        string normalizedNotes = InputValidation.OptionalText(notes, 250, "Notes");
+        workout.WorkoutDate = normalizedDate;
+        workout.Notes = normalizedNotes;
     }
 
     public bool Delete(Workout workout) => workouts.Remove(workout);
