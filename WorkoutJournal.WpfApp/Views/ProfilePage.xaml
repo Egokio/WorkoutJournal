@@ -1,18 +1,28 @@
 <UserControl x:Class="WorkoutJournal.WpfApp.Views.ProfilePage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StackPanel>
-        <TextBlock Text="Profile"
-                   Foreground="White"
-                   FontSize="25"
-                   FontWeight="Bold"
-                   Margin="0,10,0,10"/>
-        <TextBlock x:Name="UserName" Text="Add a user to view their profile."
-                   Foreground="#AAAAAA"
-                   FontSize="14"
-                   TextWrapping="Wrap"/>
-        <Button x:Name="EditButton" Content="Edit User" IsEnabled="False"
-                HorizontalAlignment="Left" Margin="0,12,0,0" Padding="12,5"
-                Click="EditUser_Click"/>
-    </StackPanel>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="Profile" Foreground="White" FontSize="25" FontWeight="Bold" Margin="0,10,0,10"/>
+            <TextBlock x:Name="UserName" Text="Add a user to view their profile." Foreground="#AAAAAA"
+                       FontSize="14" TextWrapping="Wrap"/>
+            <Button x:Name="EditButton" Content="Edit User" IsEnabled="False"
+                    HorizontalAlignment="Left" Margin="0,12,0,0" Padding="12,5" Click="EditUser_Click"/>
+            <TextBlock x:Name="ProgressSummary" Foreground="#FF8C42" Margin="0,14,0,7"/>
+            <TextBlock Text="Exercise progress" Foreground="White" FontWeight="SemiBold" Margin="0,0,0,6"/>
+        </StackPanel>
+        <DataGrid x:Name="ProgressList" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat=d}" Width="110"/>
+                <DataGridTextColumn Header="Exercise" Binding="{Binding Exercise}" Width="*"/>
+                <DataGridTextColumn Header="Weight (kg)" Binding="{Binding Weight}" Width="90"/>
+                <DataGridTextColumn Header="Sets" Binding="{Binding Sets}" Width="55"/>
+                <DataGridTextColumn Header="Reps" Binding="{Binding Reps}" Width="55"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
 </UserControl>

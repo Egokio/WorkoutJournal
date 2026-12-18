@@ -105,7 +105,7 @@ The project will be developed step by step using GitHub Issues, separate branche
 - [x] Monthly competitions
 - [x] Points calculation system
 - [x] Leaderboard and winner determination
-- [ ] Personal profiles and progress tracking
+- [x] Personal profiles and progress tracking
 - [ ] Testing and final improvements
 
 ## Project Status

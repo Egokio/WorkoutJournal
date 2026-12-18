@@ -23,11 +23,11 @@ public partial class MainWindow : Window
         var results = new CompetitionResultService(competitions, workouts, exercises, database);
         pages = new()
     {
-        ["Home"] = new HomePage(),
+        ["Home"] = new HomePage(userService, workouts, competitions),
         ["Workouts"] = new WorkoutsPage(workouts, exercises),
         ["Competitions"] = new CompetitionsPage(competitions, userService),
         ["Ranking"] = new RankingPage(competitions, results, userService),
-        ["Profile"] = new ProfilePage()
+        ["Profile"] = new ProfilePage(workouts, exercises)
         };
 
         InitializeComponent();
@@ -86,7 +86,9 @@ public partial class MainWindow : Window
     {
         if (pages.TryGetValue(pageName, out UserControl? page))
         {
+            if (page is HomePage home) home.Refresh();
             if (page is RankingPage ranking) ranking.Refresh();
+            if (page is ProfilePage profile) profile.Refresh();
             PageTitle.Text = pageName;
             PageContent.Content = page;
         }
