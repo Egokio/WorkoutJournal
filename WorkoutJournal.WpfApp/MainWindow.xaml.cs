@@ -46,16 +46,20 @@ public partial class MainWindow : Window
         }
     }
 
-    private void RefreshUsers(User? selectedUser)
+    private void RefreshUsers(User? preferredUser)
     {
         UserPicker.ItemsSource = userService.GetAll().ToArray();
-        UserPicker.SelectedItem = selectedUser ?? userService.GetAll().FirstOrDefault();
-        ((ProfilePage)pages["Profile"]).ShowUser(UserPicker.SelectedItem as User);
+        UserPicker.SelectedItem = preferredUser ?? userService.GetAll().FirstOrDefault();
+        var selectedUser = UserPicker.SelectedItem as User;
+        ((ProfilePage)pages["Profile"]).ShowUser(selectedUser);
+        ((WorkoutsPage)pages["Workouts"]).ShowUser(selectedUser);
     }
 
     private void UserPicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        ((ProfilePage)pages["Profile"]).ShowUser(UserPicker.SelectedItem as User);
+        var selectedUser = UserPicker.SelectedItem as User;
+        ((ProfilePage)pages["Profile"]).ShowUser(selectedUser);
+        ((WorkoutsPage)pages["Workouts"]).ShowUser(selectedUser);
     }
 
     private void MenuButton_Click(object sender, RoutedEventArgs e)

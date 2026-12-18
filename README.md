@@ -90,7 +90,7 @@ The project will be developed step by step using GitHub Issues, separate branche
 - [+] Project planning and documentation
 - [x] WPF interface development
 - [x] User management
-- [ ] Workout management
+- [x] Workout management
 - [ ] Exercise management
 - [ ] Input validation
 - [ ] Database integration
