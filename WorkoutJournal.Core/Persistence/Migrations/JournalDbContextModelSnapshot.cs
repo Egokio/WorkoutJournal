@@ -67,6 +67,29 @@ namespace WorkoutJournal.Core.Persistence.Migrations
                     b.ToTable("CompetitionParticipants");
                 });
 
+            modelBuilder.Entity("WorkoutJournal.Core.Models.CompetitionResult", b =>
+                {
+                    b.Property<int>("ResultId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ParticipantId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Points")
+                        .HasPrecision(28, 2)
+                        .HasColumnType("decimal(28,2)");
+
+                    b.Property<int>("Rank")
+                        .HasColumnType("int");
+
+                    b.HasKey("ResultId");
+
+                    b.HasIndex("ParticipantId")
+                        .IsUnique();
+
+                    b.ToTable("CompetitionResults");
+                });
+
             modelBuilder.Entity("WorkoutJournal.Core.Models.Exercise", b =>
                 {
                     b.Property<int>("ExerciseId")
@@ -230,6 +253,15 @@ namespace WorkoutJournal.Core.Persistence.Migrations
                     b.HasOne("WorkoutJournal.Core.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WorkoutJournal.Core.Models.CompetitionResult", b =>
+                {
+                    b.HasOne("WorkoutJournal.Core.Models.CompetitionParticipant", null)
+                        .WithOne()
+                        .HasForeignKey("WorkoutJournal.Core.Models.CompetitionResult", "ParticipantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

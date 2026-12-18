@@ -87,7 +87,9 @@ The solution will be divided into two main projects:
 - Number of sets must be greater than zero.
 - Number of repetitions must be greater than zero.
 - Only registered competition participants can earn points.
-- The monthly winner is determined by the total number of points earned.
+- Each entry earns weight × sets × repetitions × muscle group coefficient points.
+- The total includes only the registered participant's workouts in the competition month.
+- After the month ends, competitors tied for the highest positive score share first place.
 
 ## Development Plan
 
@@ -101,7 +103,7 @@ The project will be developed step by step using GitHub Issues, separate branche
 - [x] Input validation
 - [x] Database integration
 - [x] Monthly competitions
-- [ ] Points calculation system
+- [x] Points calculation system
 - [ ] Leaderboard and winner determination
 - [ ] Personal profiles and progress tracking
 - [ ] Testing and final improvements

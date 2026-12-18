@@ -18,6 +18,8 @@ public class JournalDbContext : DbContext
     public DbSet<Competition> Competitions => Set<Competition>();
     public DbSet<CompetitionParticipant> CompetitionParticipants => Set<CompetitionParticipant>();
 
+    public DbSet<CompetitionResult> CompetitionResults => Set<CompetitionResult>();
+
     protected override void OnModelCreating(ModelBuilder model)
     {
         model.Entity<Competition>().Property(competition => competition.CompetitionId).ValueGeneratedNever();
@@ -30,6 +32,12 @@ public class JournalDbContext : DbContext
         model.Entity<CompetitionParticipant>().HasOne<Competition>().WithMany()
             .HasForeignKey(participant => participant.CompetitionId);
         model.Entity<CompetitionParticipant>().HasIndex(participant => new { participant.CompetitionId, participant.UserId }).IsUnique();
+
+        model.Entity<CompetitionResult>().HasKey(result => result.ResultId);
+        model.Entity<CompetitionResult>().Property(result => result.ResultId).ValueGeneratedNever();
+        model.Entity<CompetitionResult>().Property(result => result.Points).HasPrecision(28, 2);
+        model.Entity<CompetitionResult>().HasOne<CompetitionParticipant>().WithOne()
+            .HasForeignKey<CompetitionResult>(result => result.ParticipantId);
 
         model.Entity<User>().Property(user => user.UserId).ValueGeneratedNever();
         model.Entity<User>().Property(user => user.Name).HasMaxLength(80);
