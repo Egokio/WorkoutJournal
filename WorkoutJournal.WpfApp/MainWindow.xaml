@@ -43,19 +43,19 @@
                            Margin="20,30,10,40"/>
 
                 <Button Content="Home"
-                        Style="{StaticResource MenuButton}"/>
+                        Style="{StaticResource MenuButton}" Click="MenuButton_Click"/>
 
                 <Button Content="Workouts"
-                        Style="{StaticResource MenuButton}"/>
+                        Style="{StaticResource MenuButton}" Click="MenuButton_Click"/>
 
                 <Button Content="Competitions"
-                        Style="{StaticResource MenuButton}"/>
+                        Style="{StaticResource MenuButton}" Click="MenuButton_Click"/>
 
                 <Button Content="Ranking"
-                        Style="{StaticResource MenuButton}"/>
+                        Style="{StaticResource MenuButton}" Click="MenuButton_Click"/>
 
                 <Button Content="Profile"
-                        Style="{StaticResource MenuButton}"/>
+                        Style="{StaticResource MenuButton}" Click="MenuButton_Click"/>
 
             </StackPanel>
         </Border>
@@ -81,7 +81,7 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
-                    <TextBlock Text="Home"
+                    <TextBlock x:Name="PageTitle" Text="Home"
                    Foreground="White"
                    FontSize="22"
                    FontWeight="SemiBold"
@@ -115,20 +115,7 @@
 
 
             <!-- Page Content -->
-            <StackPanel Grid.Row="1"
-                        Margin="30">
-
-                <TextBlock Text="Welcome to Workout Journal!"
-                           Foreground="White"
-                           FontSize="25"
-                           FontWeight="Bold"
-                           Margin="0,10,0,10"/>
-
-                <TextBlock Text="Track your workouts and compete with friends."
-                           Foreground="#AAAAAA"
-                           FontSize="14"/>
-
-            </StackPanel>
+            <ContentControl x:Name="PageContent" Grid.Row="1" Margin="30"/>
 
         </Grid>
 
