@@ -2,7 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using WorkoutJournal.Core.Models;
 using WorkoutJournal.Core.Services;
-using WorkoutJournal.Core.Persistence;
+
 
 namespace WorkoutJournal.WpfApp.Views;
 
@@ -12,12 +12,12 @@ public partial class WorkoutsPage : UserControl
     private readonly ExerciseService exerciseService;
     private User? currentUser;
 
-    public WorkoutsPage() : this(null) { }
+    public WorkoutsPage() : this(new WorkoutService(), new ExerciseService()) { }
 
-    public WorkoutsPage(JournalDbContext? database)
+    public WorkoutsPage(WorkoutService service, ExerciseService exerciseService)
     {
-        service = new WorkoutService(database);
-        exerciseService = new ExerciseService(database);
+        this.service = service;
+        this.exerciseService = exerciseService;
         InitializeComponent();
         RefreshCatalog();
         WorkoutDateBox.SelectedDate = DateTime.Today;

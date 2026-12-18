@@ -1,15 +1,26 @@
 <UserControl x:Class="WorkoutJournal.WpfApp.Views.RankingPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StackPanel>
-        <TextBlock Text="Ranking"
-                   Foreground="White"
-                   FontSize="25"
-                   FontWeight="Bold"
-                   Margin="0,10,0,10"/>
-        <TextBlock Text="Compare monthly results with friends."
-                   Foreground="#AAAAAA"
-                   FontSize="14"
-                   TextWrapping="Wrap"/>
-    </StackPanel>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,12">
+            <TextBlock Text="Ranking" Foreground="White" FontSize="25" FontWeight="Bold"/>
+            <StackPanel Orientation="Horizontal" Margin="0,10">
+                <Label Target="{Binding ElementName=MonthPicker}" Foreground="White">Competition</Label>
+                <ComboBox x:Name="MonthPicker" Width="220" DisplayMemberPath="DisplayName"
+                          SelectionChanged="MonthPicker_SelectionChanged"/>
+            </StackPanel>
+            <TextBlock x:Name="WinnerText" Foreground="#FF8C42" FontSize="16" TextWrapping="Wrap"/>
+        </StackPanel>
+        <DataGrid x:Name="Leaderboard" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Rank" Binding="{Binding Rank}" Width="75"/>
+                <DataGridTextColumn Header="Friend" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Points" Binding="{Binding Points, StringFormat=N2}" Width="130"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
 </UserControl>

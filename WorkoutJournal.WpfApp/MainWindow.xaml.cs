@@ -17,12 +17,16 @@ public partial class MainWindow : Window
     public MainWindow(JournalDbContext? database)
     {
         userService = new UserService(database);
+        var workouts = new WorkoutService(database);
+        var exercises = new ExerciseService(database);
+        var competitions = new CompetitionService(database);
+        var results = new CompetitionResultService(competitions, workouts, exercises, database);
         pages = new()
     {
         ["Home"] = new HomePage(),
-        ["Workouts"] = new WorkoutsPage(database),
-        ["Competitions"] = new CompetitionsPage(new CompetitionService(database), userService),
-        ["Ranking"] = new RankingPage(),
+        ["Workouts"] = new WorkoutsPage(workouts, exercises),
+        ["Competitions"] = new CompetitionsPage(competitions, userService),
+        ["Ranking"] = new RankingPage(competitions, results, userService),
         ["Profile"] = new ProfilePage()
         };
 
@@ -82,6 +86,7 @@ public partial class MainWindow : Window
     {
         if (pages.TryGetValue(pageName, out UserControl? page))
         {
+            if (page is RankingPage ranking) ranking.Refresh();
             PageTitle.Text = pageName;
             PageContent.Content = page;
         }
