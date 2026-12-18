@@ -100,7 +100,7 @@ The project will be developed step by step using GitHub Issues, separate branche
 - [x] Exercise management
 - [x] Input validation
 - [x] Database integration
-- [ ] Monthly competitions
+- [x] Monthly competitions
 - [ ] Points calculation system
 - [ ] Leaderboard and winner determination
 - [ ] Personal profiles and progress tracking

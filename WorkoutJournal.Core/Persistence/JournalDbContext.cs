@@ -15,8 +15,22 @@ public class JournalDbContext : DbContext
     public DbSet<Exercise> Exercises => Set<Exercise>();
     public DbSet<WorkoutExercise> WorkoutExercises => Set<WorkoutExercise>();
 
+    public DbSet<Competition> Competitions => Set<Competition>();
+    public DbSet<CompetitionParticipant> CompetitionParticipants => Set<CompetitionParticipant>();
+
     protected override void OnModelCreating(ModelBuilder model)
     {
+        model.Entity<Competition>().Property(competition => competition.CompetitionId).ValueGeneratedNever();
+        model.Entity<Competition>().Property(competition => competition.CompetitionName).HasMaxLength(80);
+        model.Entity<Competition>().HasIndex(competition => new { competition.Year, competition.Month }).IsUnique();
+
+        model.Entity<CompetitionParticipant>().HasKey(participant => participant.ParticipantId);
+        model.Entity<CompetitionParticipant>().Property(participant => participant.ParticipantId).ValueGeneratedNever();
+        model.Entity<CompetitionParticipant>().HasOne<User>().WithMany().HasForeignKey(participant => participant.UserId);
+        model.Entity<CompetitionParticipant>().HasOne<Competition>().WithMany()
+            .HasForeignKey(participant => participant.CompetitionId);
+        model.Entity<CompetitionParticipant>().HasIndex(participant => new { participant.CompetitionId, participant.UserId }).IsUnique();
+
         model.Entity<User>().Property(user => user.UserId).ValueGeneratedNever();
         model.Entity<User>().Property(user => user.Name).HasMaxLength(80);
         model.Entity<User>().Property(user => user.LastName).HasMaxLength(80);

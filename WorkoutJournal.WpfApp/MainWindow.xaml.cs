@@ -21,7 +21,7 @@ public partial class MainWindow : Window
     {
         ["Home"] = new HomePage(),
         ["Workouts"] = new WorkoutsPage(database),
-        ["Competitions"] = new CompetitionsPage(),
+        ["Competitions"] = new CompetitionsPage(new CompetitionService(database), userService),
         ["Ranking"] = new RankingPage(),
         ["Profile"] = new ProfilePage()
         };
@@ -59,6 +59,7 @@ public partial class MainWindow : Window
         var selectedUser = UserPicker.SelectedItem as User;
         ((ProfilePage)pages["Profile"]).ShowUser(selectedUser);
         ((WorkoutsPage)pages["Workouts"]).ShowUser(selectedUser);
+        ((CompetitionsPage)pages["Competitions"]).ShowUser(selectedUser);
     }
 
     private void UserPicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -66,6 +67,7 @@ public partial class MainWindow : Window
         var selectedUser = UserPicker.SelectedItem as User;
         ((ProfilePage)pages["Profile"]).ShowUser(selectedUser);
         ((WorkoutsPage)pages["Workouts"]).ShowUser(selectedUser);
+        ((CompetitionsPage)pages["Competitions"]).ShowUser(selectedUser);
     }
 
     private void MenuButton_Click(object sender, RoutedEventArgs e)
