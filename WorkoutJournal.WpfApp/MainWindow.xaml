@@ -87,22 +87,14 @@
                    FontWeight="SemiBold"
                    VerticalAlignment="Center"/>
 
-                    <ComboBox Grid.Column="1"
+                    <ComboBox x:Name="UserPicker" Grid.Column="1" DisplayMemberPath="FullName" SelectionChanged="UserPicker_SelectionChanged" AutomationProperties.Name="Active user"
                   Width="150"
                   Height="32"
                   Margin="10,0"
-                  VerticalContentAlignment="Center"
-                  SelectedIndex="0">
-
-                        <ComboBoxItem Content="Select User"/>
-                        <ComboBoxItem Content="Alex"/>
-                        <ComboBoxItem Content="John"/>
-                        <ComboBoxItem Content="Michael"/>
-
-                    </ComboBox>
+                  VerticalContentAlignment="Center"/>
 
                     <Button Grid.Column="2"
-                Content="+ Add User"
+                Content="+ Add User" Click="AddUser_Click"
                 Background="#FF8C42"
                 Foreground="White"
                 Padding="15,7"

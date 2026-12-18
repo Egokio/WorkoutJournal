@@ -1,11 +1,14 @@
 using System.Windows;
 using System.Windows.Controls;
+using WorkoutJournal.Core.Models;
+using WorkoutJournal.Core.Services;
 using WorkoutJournal.WpfApp.Views;
 
 namespace WorkoutJournal.WpfApp;
 
 public partial class MainWindow : Window
 {
+    private readonly UserService userService = new();
     private readonly Dictionary<string, UserControl> pages = new()
     {
         ["Home"] = new HomePage(),
@@ -18,7 +21,41 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        ((ProfilePage)pages["Profile"]).EditUserRequested += EditUser;
+        RefreshUsers(null);
         ShowPage("Home");
+    }
+
+    private void AddUser_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new UserDialog { Owner = this };
+        if (dialog.ShowDialog() == true)
+        {
+            User user = userService.Add(dialog.FirstName, dialog.LastName);
+            RefreshUsers(user);
+        }
+    }
+
+    private void EditUser(User user)
+    {
+        var dialog = new UserDialog(user) { Owner = this };
+        if (dialog.ShowDialog() == true)
+        {
+            userService.Update(user, dialog.FirstName, dialog.LastName);
+            RefreshUsers(user);
+        }
+    }
+
+    private void RefreshUsers(User? selectedUser)
+    {
+        UserPicker.ItemsSource = userService.GetAll().ToArray();
+        UserPicker.SelectedItem = selectedUser ?? userService.GetAll().FirstOrDefault();
+        ((ProfilePage)pages["Profile"]).ShowUser(UserPicker.SelectedItem as User);
+    }
+
+    private void UserPicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        ((ProfilePage)pages["Profile"]).ShowUser(UserPicker.SelectedItem as User);
     }
 
     private void MenuButton_Click(object sender, RoutedEventArgs e)
