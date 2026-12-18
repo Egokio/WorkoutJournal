@@ -68,6 +68,12 @@ The application will use the following services:
 - MVVM Architecture
 - Git and GitHub
 
+## Run the application
+
+1. Install the .NET 10 SDK and SQL Server Express LocalDB on Windows.
+2. Open `WorkoutJournal.slnx` in Visual Studio and run `WorkoutJournal.WpfApp`.
+3. The app creates or updates the local `WorkoutJournalDb` database on startup. It uses Windows authentication; no database password is stored.
+
 ## Project Architecture
 
 The solution will be divided into two main projects:
@@ -93,7 +99,7 @@ The project will be developed step by step using GitHub Issues, separate branche
 - [x] Workout management
 - [x] Exercise management
 - [x] Input validation
-- [ ] Database integration
+- [x] Database integration
 - [ ] Monthly competitions
 - [ ] Points calculation system
 - [ ] Leaderboard and winner determination

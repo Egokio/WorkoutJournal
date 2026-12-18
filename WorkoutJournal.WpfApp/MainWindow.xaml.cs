@@ -2,24 +2,30 @@ using System.Windows;
 using System.Windows.Controls;
 using WorkoutJournal.Core.Models;
 using WorkoutJournal.Core.Services;
+using WorkoutJournal.Core.Persistence;
 using WorkoutJournal.WpfApp.Views;
 
 namespace WorkoutJournal.WpfApp;
 
 public partial class MainWindow : Window
 {
-    private readonly UserService userService = new();
-    private readonly Dictionary<string, UserControl> pages = new()
+    private readonly UserService userService;
+    private readonly Dictionary<string, UserControl> pages;
+
+    public MainWindow() : this(null) { }
+
+    public MainWindow(JournalDbContext? database)
+    {
+        userService = new UserService(database);
+        pages = new()
     {
         ["Home"] = new HomePage(),
-        ["Workouts"] = new WorkoutsPage(),
+        ["Workouts"] = new WorkoutsPage(database),
         ["Competitions"] = new CompetitionsPage(),
         ["Ranking"] = new RankingPage(),
         ["Profile"] = new ProfilePage()
-    };
+        };
 
-    public MainWindow()
-    {
         InitializeComponent();
         ((ProfilePage)pages["Profile"]).EditUserRequested += EditUser;
         RefreshUsers(null);

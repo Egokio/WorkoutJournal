@@ -1,4 +1,5 @@
 using WorkoutJournal.Core.Models;
+using WorkoutJournal.Core.Persistence;
 
 namespace WorkoutJournal.Core.Services;
 
@@ -18,7 +19,17 @@ public class ExerciseService
         new() { ExerciseId = 3, ExerciseName = "Weighted Crunch", MuscleGroupId = 3 }
     };
 
+    private readonly JournalDbContext? database;
     private readonly List<WorkoutExercise> entries = new();
+
+    public ExerciseService(JournalDbContext? database = null)
+    {
+        this.database = database;
+        if (database == null) return;
+        muscleGroups = database.MuscleGroups.ToList();
+        exercises = database.Exercises.ToList();
+        entries = database.WorkoutExercises.ToList();
+    }
 
     public IReadOnlyList<MuscleGroup> GetGroups() => muscleGroups.AsReadOnly();
     public IReadOnlyList<Exercise> GetExercises() => exercises.AsReadOnly();
@@ -33,6 +44,8 @@ public class ExerciseService
 
         int id = exercises.Max(exercise => exercise.ExerciseId) + 1;
         var added = new Exercise { ExerciseId = id, ExerciseName = name, MuscleGroupId = groupId };
+        database?.Exercises.Add(added);
+        database?.SaveChanges();
         exercises.Add(added);
         return added;
     }
@@ -46,6 +59,8 @@ public class ExerciseService
         int id = entries.Count == 0 ? 1 : entries.Max(entry => entry.WorkoutExerciseId) + 1;
         var entry = new WorkoutExercise { WorkoutExerciseId = id, WorkoutId = workoutId };
         UpdateEntry(entry, exerciseId, weight, sets, repetitions);
+        database?.WorkoutExercises.Add(entry);
+        database?.SaveChanges();
         entries.Add(entry);
         return entry;
     }
@@ -60,8 +75,25 @@ public class ExerciseService
         entry.Weight = weight;
         entry.Sets = sets;
         entry.Repetitions = repetitions;
+        if (entries.Contains(entry)) database?.SaveChanges();
     }
 
-    public bool DeleteEntry(WorkoutExercise entry) => entries.Remove(entry);
-    public void DeleteWorkoutEntries(int workoutId) => entries.RemoveAll(entry => entry.WorkoutId == workoutId);
+    public bool DeleteEntry(WorkoutExercise entry)
+    {
+        if (!entries.Contains(entry)) return false;
+        database?.WorkoutExercises.Remove(entry);
+        database?.SaveChanges();
+        return entries.Remove(entry);
+    }
+
+    public void DeleteWorkoutEntries(int workoutId)
+    {
+        if (database != null)
+        {
+            database.WorkoutExercises.RemoveRange(entries.Where(entry => entry.WorkoutId == workoutId));
+            database.SaveChanges();
+        }
+
+        entries.RemoveAll(entry => entry.WorkoutId == workoutId);
+    }
 }
