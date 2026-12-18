@@ -8,11 +8,13 @@ namespace WorkoutJournal.WpfApp.Views;
 public partial class WorkoutsPage : UserControl
 {
     private readonly WorkoutService service = new();
+    private readonly ExerciseService exerciseService = new();
     private User? currentUser;
 
     public WorkoutsPage()
     {
         InitializeComponent();
+        RefreshCatalog();
         WorkoutDateBox.SelectedDate = DateTime.Today;
     }
 
@@ -41,6 +43,12 @@ public partial class WorkoutsPage : UserControl
         var selected = WorkoutList.SelectedItem as Workout;
         if (SaveButton == null || DeleteButton == null) return;
         SaveButton.IsEnabled = DeleteButton.IsEnabled = selected != null;
+        if (ExerciseEditor != null)
+        {
+            ExerciseEditor.IsEnabled = selected != null;
+            ExerciseStatus.Text = "";
+            RefreshEntries(selected);
+        }
         if (selected == null) return;
         WorkoutDateBox.SelectedDate = selected.WorkoutDate;
         NotesBox.Text = selected.Notes;
@@ -79,8 +87,111 @@ public partial class WorkoutsPage : UserControl
         if (MessageBox.Show("Delete this workout?", "Delete Workout", MessageBoxButton.YesNo,
             MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
+        exerciseService.DeleteWorkoutEntries(workout.WorkoutId);
         service.Delete(workout);
         RefreshWorkouts();
         StatusText.Text = "Workout deleted.";
     }
+    private void NewExercise_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new ExerciseDialog(exerciseService.GetGroups()) { Owner = Window.GetWindow(this) };
+        if (dialog.ShowDialog() != true || dialog.Group == null) return;
+        try
+        {
+            var exercise = exerciseService.AddExercise(dialog.ExerciseName, dialog.Group.MuscleGroupId);
+            RefreshCatalog(exercise);
+        }
+        catch (ArgumentException error)
+        {
+            ExerciseStatus.Text = error.Message;
+        }
+    }
+
+    private void RefreshCatalog(Exercise? selected = null)
+    {
+        ExercisePicker.ItemsSource = exerciseService.GetExercises().ToArray();
+        ExercisePicker.SelectedItem = selected ?? exerciseService.GetExercises().FirstOrDefault();
+    }
+
+    private void RefreshEntries(Workout? workout, WorkoutExercise? selected = null)
+    {
+        WorkoutExerciseRow[] rows = workout == null ? Array.Empty<WorkoutExerciseRow>() :
+            exerciseService.GetEntries(workout.WorkoutId)
+                .Select(entry => new WorkoutExerciseRow(entry, exerciseService.GetExercises()
+                    .First(exercise => exercise.ExerciseId == entry.ExerciseId).ExerciseName))
+                .ToArray();
+        ExerciseList.ItemsSource = rows;
+        ExerciseList.SelectedItem = rows.FirstOrDefault(row => row.Entry == selected);
+    }
+
+    private void ExerciseList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (ExerciseList.SelectedItem is not WorkoutExerciseRow selected) return;
+        var entry = selected.Entry;
+        ExercisePicker.SelectedItem = exerciseService.GetExercises()
+            .FirstOrDefault(exercise => exercise.ExerciseId == entry.ExerciseId);
+        WeightBox.Text = entry.Weight.ToString();
+        SetsBox.Text = entry.Sets.ToString();
+        RepsBox.Text = entry.Repetitions.ToString();
+    }
+
+    private void AddEntry_Click(object sender, RoutedEventArgs e) => SaveEntry(false);
+    private void SaveEntry_Click(object sender, RoutedEventArgs e) => SaveEntry(true);
+
+    private void SaveEntry(bool edit)
+    {
+        if (WorkoutList.SelectedItem is not Workout workout) return;
+        if (ExercisePicker.SelectedItem is not Exercise exercise)
+        {
+            ExerciseStatus.Text = "Select an exercise.";
+            return;
+        }
+
+        if (!decimal.TryParse(WeightBox.Text, out decimal weight) ||
+            !int.TryParse(SetsBox.Text, out int sets) ||
+            !int.TryParse(RepsBox.Text, out int repetitions))
+        {
+            ExerciseStatus.Text = "Enter a weight and whole numbers for sets and reps.";
+            return;
+        }
+
+        try
+        {
+            WorkoutExercise entry;
+            if (edit)
+            {
+                if (ExerciseList.SelectedItem is not WorkoutExerciseRow row)
+                {
+                    ExerciseStatus.Text = "Select an entry to edit.";
+                    return;
+                }
+
+                entry = row.Entry;
+                exerciseService.UpdateEntry(entry, exercise.ExerciseId, weight, sets, repetitions);
+            }
+            else
+            {
+                entry = exerciseService.AddEntry(workout.WorkoutId, exercise.ExerciseId, weight, sets, repetitions);
+            }
+
+            RefreshEntries(workout, entry);
+            ExerciseStatus.Text = "Exercise entry saved.";
+        }
+        catch (ArgumentException error)
+        {
+            ExerciseStatus.Text = error.Message;
+        }
+    }
+
+    private void DeleteEntry_Click(object sender, RoutedEventArgs e)
+    {
+        if (WorkoutList.SelectedItem is not Workout workout ||
+            ExerciseList.SelectedItem is not WorkoutExerciseRow row) return;
+
+        exerciseService.DeleteEntry(row.Entry);
+        RefreshEntries(workout);
+        ExerciseStatus.Text = "Exercise entry removed.";
+    }
+
+    private record WorkoutExerciseRow(WorkoutExercise Entry, string ExerciseName);
 }

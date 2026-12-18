@@ -5,7 +5,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <StackPanel>
             <TextBlock Text="Workouts" Foreground="White" FontSize="25" FontWeight="Bold"/>
@@ -30,6 +30,34 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Date" Binding="{Binding WorkoutDate, StringFormat=d}" Width="140"/>
                 <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel x:Name="ExerciseEditor" Grid.Row="3" Margin="0,14,0,0" IsEnabled="False">
+            <TextBlock Text="Exercises in selected workout" Foreground="White" FontSize="17" Margin="0,0,0,6"/>
+            <WrapPanel>
+                <ComboBox x:Name="ExercisePicker" DisplayMemberPath="ExerciseName" Width="135" AutomationProperties.Name="Exercise"/>
+                <Button Content="New Exercise" Margin="6,0,10,0" Padding="6,0" Click="NewExercise_Click"/>
+                <Label Target="{Binding ElementName=WeightBox}" Foreground="White">kg</Label>
+                <TextBox x:Name="WeightBox" Width="48"/>
+                <Label Target="{Binding ElementName=SetsBox}" Foreground="White">Sets</Label>
+                <TextBox x:Name="SetsBox" Width="36" Text="1"/>
+                <Label Target="{Binding ElementName=RepsBox}" Foreground="White">Reps</Label>
+                <TextBox x:Name="RepsBox" Width="36" Text="1"/>
+            </WrapPanel>
+            <WrapPanel Margin="0,8">
+                <Button Content="Add Entry" Padding="8,3" Margin="0,0,8,0" Click="AddEntry_Click"/>
+                <Button Content="Save Entry" Padding="8,3" Margin="0,0,8,0" Click="SaveEntry_Click"/>
+                <Button Content="Remove Entry" Padding="8,3" Click="DeleteEntry_Click"/>
+            </WrapPanel>
+            <TextBlock x:Name="ExerciseStatus" Foreground="#FFAA85" TextWrapping="Wrap" Margin="0,0,0,4"/>
+        </StackPanel>
+        <DataGrid x:Name="ExerciseList" Grid.Row="4" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" SelectionChanged="ExerciseList_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Exercise" Binding="{Binding ExerciseName}" Width="*"/>
+                <DataGridTextColumn Header="Weight (kg)" Binding="{Binding Entry.Weight}" Width="90"/>
+                <DataGridTextColumn Header="Sets" Binding="{Binding Entry.Sets}" Width="60"/>
+                <DataGridTextColumn Header="Reps" Binding="{Binding Entry.Repetitions}" Width="60"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>
